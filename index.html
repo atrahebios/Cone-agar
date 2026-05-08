@@ -1,0 +1,271 @@
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Apps - ATRAHEB</title>
+    
+    <style>
+        :root {
+            --bg: #050506;
+            --panel: rgba(16, 16, 20, 0.9);
+            --border: rgba(255, 255, 255, 0.1);
+            --muted: #a0a5b5;
+            --text: #ffffff;
+            --color-1: #00d4ff; 
+            --color-2: #9b51e0; 
+            --color-3: #ffffff; 
+            --shadow: 0 0 20px rgba(155, 81, 224, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background: #08080a;
+            line-height: 1.6; min-height: 100vh; overflow-x: hidden; width: 100%;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(155, 81, 224, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .page-shell { position: relative; z-index: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 20px 14px; }
+
+        .glass { 
+            background: var(--panel); 
+            border: 1px solid var(--border); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px); 
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        .hero { border-radius: 28px; padding: 25px; margin-bottom: 20px; border: 1px solid rgba(155, 81, 224, 0.2); }
+
+        .hero-grid { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 15px; align-items: center; }
+
+        .app-icon { 
+            width: 90px; height: 90px; border-radius: 22px; overflow: hidden; 
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.3); 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+        }
+        .app-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+        .eyebrow { 
+            display: inline-flex; padding: 4px 12px; border-radius: 999px; 
+            background: linear-gradient(90deg, #00d4ff, #9b51e0); 
+            color: #fff; font-size: 11px; font-weight: 800; margin-bottom: 10px; 
+            box-shadow: 0 0 10px rgba(155, 81, 224, 0.5);
+        }
+        .app-name { font-size: 28px; font-weight: 900; margin-bottom: 5px; letter-spacing: -0.5px; }
+        .app-developer { color: #00d4ff; font-size: 14px; font-weight: 600; text-shadow: 0 0 8px rgba(0, 212, 255, 0.4); }
+
+        .hero-copy { 
+            color: #d1d5db; font-size: 14px; grid-column: 1 / -1; margin-top: 15px; 
+            padding: 15px; background: rgba(255,255,255,0.05); border-radius: 15px;
+            border-right: 4px solid #9b51e0;
+        }
+
+        .action-card { margin-top: 20px; border-radius: 20px; padding: 18px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); grid-column: 1 / -1; }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 55px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 17px;
+            text-decoration: none;
+            color: #000;
+            cursor: pointer;
+            border: none;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(45deg, var(--color-1), var(--color-2), var(--color-3), var(--color-1));
+            background-size: 300% 300%;
+            animation: liquidGradient 6s ease infinite;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        @keyframes liquidGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .download-btn:active { transform: scale(0.97); }
+
+        .download-btn .progress-fill {
+            position: absolute;
+            left: 0; top: 0; height: 100%; width: 0%;
+            background: rgba(0, 0, 0, 0.15);
+            transition: width 0.1s linear;
+            z-index: -1;
+        }
+
+        .panel { border-radius: 28px; padding: 20px; margin-top: 20px; border: 1px solid rgba(255,255,255,0.05); }
+        .section-title { font-size: 18px; font-weight: 800; margin-bottom: 20px; text-align: center; color: var(--color-1); }
+
+        .screenshots-container { width: 100%; overflow-x: auto; display: flex; gap: 15px; padding-bottom: 15px; scroll-snap-type: x mandatory; }
+        .screenshot-item { flex: 0 0 220px; aspect-ratio: 9/16; border-radius: 20px; overflow: hidden; border: 2px solid var(--border); scroll-snap-align: center; }
+        .screenshot-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        .footer-atraheb {
+            text-align: center; margin-top: 40px; padding: 25px; font-size: 15px; color: #fff;
+            background: rgba(155, 81, 224, 0.05); border-radius: 24px; border: 1px solid rgba(155, 81, 224, 0.2); 
+            direction: rtl; position: relative;
+        }
+        .footer-atraheb a { color: #00d4ff; font-weight: 900; text-decoration: none; text-shadow: 0 0 10px rgba(0, 212, 255, 0.5); }
+        
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.5; animation: twinkle 2s infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="stars"></div>
+
+    <main class="page-shell">
+        
+        <!-- التطبيق الأول: Cinemana -->
+        <section class="hero glass">
+            <div class="hero-grid">
+                <div class="app-icon">
+                    <img src="https://i.ibb.co/SwTfzbdf/IMG-4428.png" alt="Cinemana">
+                </div>
+                <div>
+                    <div class="eyebrow">قناة اترهيب الرسمية</div>
+                    <h1 class="app-name">Cinemana</h1>
+                    <div class="app-developer">Made By ATRAHEB</div>
+                </div>
+                
+                <div class="hero-copy">
+                    🚀 <b>سينمانا الأصلي:</b> وجهتك الأولى لمشاهدة أحدث الأفلام والمسلسلات الحصرية بدقة عالية. استمتع بتجربة مشاهدة لا مثيل لها.
+                </div>
+                
+                <div class="action-card">
+                    <h2 style="text-align: center; margin-bottom: 15px;">رابط التحميل المباشر</h2>
+                    <button class="download-btn" id="installBtn1" data-url="itms-services://?action=download-manifest&url=https://github.com/atrahebios/Ex/releases/download/E/manifest.plist">
+                        <div class="progress-fill" id="fill1"></div>
+                        <span id="btnText1">تثبيت الآن</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- التطبيق الثاني: Agario -->
+        <section class="hero glass">
+            <div class="hero-grid">
+                <div class="app-icon">
+                    <!-- ضع رابط صورة تطبيق Agario في الأسفل -->
+                    <img src="https://i.ibb.co/nMy3qTMj/IMG-4430.png" alt="Agario">
+                </div>
+                <div>
+                    <div class="eyebrow">قناة اترهيب الرسمية</div>
+                    <h1 class="app-name">Agario</h1>
+                    <div class="app-developer">Made By ATRAHEB</div>
+                </div>
+                
+                <div class="hero-copy">
+                    🎮 <b>لعبة Agario:</b> اقاريو مايكرو و زوم و بوتات النسخة الاقوى و الافضل
+                </div>
+                
+                <div class="action-card">
+                    <h2 style="text-align: center; margin-bottom: 15px;">رابط التحميل المباشر</h2>
+                    <button class="download-btn" id="installBtn2" data-url="itms-services://?action=download-manifest&url=https://github.com/atrahebios/Mp/releases/download/E/manifest.plist">
+                        <div class="progress-fill" id="fill2"></div>
+                        <span id="btnText2">تثبيت الآن</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel glass">
+            <h2 class="section-title">✨ خطوات التشغيل (مرر لليمين)</h2>
+            <div class="screenshots-container">
+                <div class="screenshot-item"><img src="https://v9.eliteapikey.xyz/1.png"></div>
+                <div class="screenshot-item"><img src="https://v9.eliteapikey.xyz/2.png"></div>
+                <div class="screenshot-item"><img src="https://v9.eliteapikey.xyz/3.png"></div>
+            </div>
+        </section>
+
+        <div class="footer-atraheb glass">
+            🌟 تم تصميم وبرمجة الموقع من قبل <a href="https://t.me/atraheebb">ATRAHEB</a> 🌟
+            <br>
+            <small style="opacity: 0.6; font-size: 11px; margin-top: 10px; display: block;">جميع الحقوق محفوظة © 2026</small>
+        </div>
+    </main>
+
+    <script>
+        // تأثير النجوم الخلفية
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // وظيفة التحميل المشتركة
+        function setupDownload(btnId, fillId, textId) {
+            const btn = document.getElementById(btnId);
+            const fill = document.getElementById(fillId);
+            const text = document.getElementById(textId);
+            const downloadUrl = btn.getAttribute('data-url');
+
+            btn.addEventListener('click', function() {
+                if (this.classList.contains('disabled')) return;
+                
+                this.classList.add('disabled');
+                let percentage = 0;
+                
+                const interval = setInterval(() => {
+                    percentage += 1;
+                    fill.style.width = percentage + '%';
+                    text.innerText = 'جاري التجهيز... ' + percentage + '%';
+                    
+                    if (percentage >= 100) {
+                        clearInterval(interval);
+                        text.innerText = 'جاري التثبيت...';
+                        
+                        window.location.href = downloadUrl;
+                        
+                        setTimeout(() => {
+                            window.location.href = "https://t.me/atraheebb";
+                        }, 2000);
+                    }
+                }, 50); 
+            });
+        }
+
+        // تفعيل الأزرار
+        setupDownload('installBtn1', 'fill1', 'btnText1');
+        setupDownload('installBtn2', 'fill2', 'btnText2');
+    </script>
+
+</body>
+</html>
